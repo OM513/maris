@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Maris Oman</title>
+    <meta name="theme-color" content="#1a0b2e" />
+    <meta
+      name="description"
+      content="متجر Maris Oman لبيع سمكة الفايتر وسلحفاة الأذن الحمراء والحوض مع سلة وطلب مباشر عبر واتساب."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <button class="brand-button" type="button" data-view-link="home" aria-label="Maris Oman">
+          <span class="brand-icon">M</span>
+          <span class="brand-text">Maris Oman</span>
+        </button>
+
+        <button class="cart-chip" type="button" data-view-link="cart" aria-label="السلة">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 7h14l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L6 5H3" />
+              <circle cx="10" cy="19" r="1.5" />
+              <circle cx="17" cy="19" r="1.5" />
+            </svg>
+          </span>
+          <span>السلة</span>
+          <strong id="cartBadge">0</strong>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <section class="view active" data-view="home">
+          <section class="welcome-card">
+            <span class="mini-badge">Maris Oman</span>
+            <h1>مرحبًا بكم في متجر Maris</h1>
+            <p>متجر بسيط وواضح لطلب الأسماك والسلاحف والإضافات بسهولة داخل سلطنة عمان.</p>
+            <a
+              class="secondary-button welcome-button"
+              href="https://www.instagram.com/Maris.Oman/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              حساب الإنستا
+            </a>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>عرض السلحفاة</h2>
+              <p>عرض جاهز لسلحفاة الأذن الحمراء مع الأكل والمنزل، مع خيار حصى إضافي حسب رغبتك.</p>
+            </div>
+
+            <article class="feature-card offer-card">
+              <img src="WhatsApp Image 2026-03-28 at 10.52.40 AM.jpeg" alt="عرض السلحفاة" />
+              <div class="offer-copy">
+                <span class="mini-badge">عرض خاص</span>
+                <h3>عرض السلحفاة</h3>
+                <div class="mini-price">
+                  <del>8 ر.ع</del>
+                  <strong>6 ر.ع</strong>
+                </div>
+                <p>العرض يشمل سلحفاة + أكل السلحفاة + منزل السلحفاة، ويمكنك إضافة الحصى اختياريًا مقابل 1 ر.ع.</p>
+                <div class="offer-option-row">
+                  <div>
+                    <strong>حصى اختياري</strong>
+                    <span>1 ر.ع</span>
+                  </div>
+                  <div class="qty-control small">
+                    <button class="qty-button" type="button" data-kind="offer-addon" data-action="increase">+</button>
+                    <span id="offerGravelQty">0</span>
+                    <button class="qty-button" type="button" data-kind="offer-addon" data-action="decrease">-</button>
+                  </div>
+                </div>
+                <div class="tank-summary" id="offerSummary">المجموع الحالي: 6 ر.ع</div>
+                <button class="primary-button wide-button" id="offerAddButton" type="button">أضف عرض السلحفاة إلى السلة</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>نظرة سريعة</h2>
+              <p>هذه المنتجات الحالية المتاحة داخل المتجر.</p>
+            </div>
+
+            <div class="glance-grid">
+              <article class="glance-card glance-link" data-view-link="shop">
+                <img src="WhatsApp Image 2026-03-27 at 11.47.46 PM.jpeg" alt="سمكة الفايتر" />
+                <div>
+                  <strong>سمكة الفايتر</strong>
+                  <div class="mini-price"><del>3 ر.ع</del><strong>2 ر.ع</strong></div>
+                </div>
+              </article>
+              <article class="glance-card glance-link" data-view-link="shop">
+                <img src="WhatsApp Image 2026-03-27 at 11.50.37 PM.jpeg" alt="سلحفاة الأذن الحمراء" />
+                <div>
+                  <strong>سلحفاة الأذن الحمراء</strong>
+                  <div class="mini-price"><del>6 ر.ع</del><strong>4 ر.ع</strong></div>
+                </div>
+              </article>
+              <article class="glance-card glance-link" data-view-link="shop">
+                <img src="WhatsApp Image 2026-03-28 at 12.03.30 PM.jpeg" alt="منزل السلحفاة" />
+                <div>
+                  <strong>منزل السلحفاة</strong>
+                  <div class="mini-price"><del>3 ر.ع</del><strong>2 ر.ع</strong></div>
+                </div>
+              </article>
+              <article class="glance-card glance-link" data-view-link="shop">
+                <img src="WhatsApp Image 2026-03-28 at 12.35.57 PM.jpeg" alt="أكل السمكة" />
+                <div>
+                  <strong>أكل السمكة</strong>
+                  <div class="mini-price"><strong>0.5 ر.ع</strong></div>
+                </div>
+              </article>
+              <article class="glance-card glance-link" data-view-link="shop">
+                <img src="WhatsApp Image 2026-03-28 at 12.35.58 PM.jpeg" alt="أكل السلحفاة" />
+                <div>
+                  <strong>أكل السلحفاة</strong>
+                  <div class="mini-price"><strong>0.5 ر.ع</strong></div>
+                </div>
+              </article>
+              <article class="glance-card glance-link" data-view-link="shop">
+                <img src="WhatsApp Image 2026-03-28 at 12.06.57 AM.jpeg" alt="منزل السمكة" />
+                <div>
+                  <strong>منزل السمكة</strong>
+                  <p>أحجام متعددة مع إضافات منزل السمكة قابلة للزيادة والنقصان</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view="shop">
+          <section class="section-block first-section">
+            <div class="section-heading">
+              <h2>المتجر</h2>
+              <p>اختر الكمية أو افتح خيارات منزل السمكة ثم أضف كل شيء إلى السلة.</p>
+            </div>
+
+            <div class="product-list">
+              <article class="product-card">
+                <img class="product-photo" src="WhatsApp Image 2026-03-27 at 11.47.46 PM.jpeg" alt="سمكة الفايتر" />
+                <div class="product-info">
+                  <div class="product-head">
+                    <div>
+                      <h3>سمكة الفايتر</h3>
+                      <p class="subtitle">Betta Fighter Fish</p>
+                    </div>
+                    <div class="price-box">
+                      <del>3 ر.ع</del>
+                      <strong>2 ر.ع</strong>
+                    </div>
+                  </div>
+
+                  <p class="product-text">سمكة جميلة وسهلة للطلب السريع.</p>
+
+                  <div class="action-row">
+                    <div class="qty-control">
+                      <button class="qty-button" type="button" data-kind="simple" data-action="increase" data-product="fighter">+</button>
+                      <span id="qty-fighter">1</span>
+                      <button class="qty-button" type="button" data-kind="simple" data-action="decrease" data-product="fighter">-</button>
+                    </div>
+                    <button class="primary-button add-button" type="button" data-product="fighter">
+                      أضف إلى السلة
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img class="product-photo" src="WhatsApp Image 2026-03-27 at 11.50.37 PM.jpeg" alt="سلحفاة الأذن الحمراء" />
+                <div class="product-info">
+                  <div class="product-head">
+                    <div>
+                      <h3>سلحفاة الأذن الحمراء</h3>
+                      <p class="subtitle">Red-Eared Slider</p>
+                    </div>
+                    <div class="price-box">
+                      <del>6 ر.ع</del>
+                      <strong>4 ر.ع</strong>
+                    </div>
+                  </div>
+
+                  <p class="product-text">سلحفاة صغيرة محبوبة وسعرها الحالي أوضح وأسهل.</p>
+
+                  <div class="action-row">
+                    <div class="qty-control">
+                      <button class="qty-button" type="button" data-kind="simple" data-action="increase" data-product="turtle">+</button>
+                      <span id="qty-turtle">1</span>
+                      <button class="qty-button" type="button" data-kind="simple" data-action="decrease" data-product="turtle">-</button>
+                    </div>
+                    <button class="primary-button add-button" type="button" data-product="turtle">
+                      أضف إلى السلة
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img class="product-photo" src="WhatsApp Image 2026-03-28 at 12.03.30 PM.jpeg" alt="منزل السلحفاة" />
+                <div class="product-info">
+                  <div class="product-head">
+                    <div>
+                      <h3>منزل السلحفاة</h3>
+                      <p class="subtitle">Turtle House</p>
+                    </div>
+                    <div class="price-box">
+                      <del>3 ر.ع</del>
+                      <strong>2 ر.ع</strong>
+                    </div>
+                  </div>
+
+                  <p class="product-text">إضافة مناسبة لسلحفاة الأذن الحمراء مع سعر جديد أقل.</p>
+
+                  <div class="action-row">
+                    <div class="qty-control">
+                      <button class="qty-button" type="button" data-kind="simple" data-action="increase" data-product="turtleHouse">+</button>
+                      <span id="qty-turtleHouse">1</span>
+                      <button class="qty-button" type="button" data-kind="simple" data-action="decrease" data-product="turtleHouse">-</button>
+                    </div>
+                    <button class="primary-button add-button" type="button" data-product="turtleHouse">
+                      أضف إلى السلة
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img class="product-photo" src="WhatsApp Image 2026-03-28 at 12.35.57 PM.jpeg" alt="أكل السمكة" />
+                <div class="product-info">
+                  <div class="product-head">
+                    <div>
+                      <h3>أكل السمكة</h3>
+                      <p class="subtitle">Fish Food</p>
+                    </div>
+                    <div class="price-box">
+                      <strong>0.5 ر.ع</strong>
+                    </div>
+                  </div>
+
+                  <p class="product-text">غذاء مناسب لسمكة الفايتر بسعر نصف ريال عماني.</p>
+
+                  <div class="action-row">
+                    <div class="qty-control">
+                      <button class="qty-button" type="button" data-kind="simple" data-action="increase" data-product="fishFood">+</button>
+                      <span id="qty-fishFood">1</span>
+                      <button class="qty-button" type="button" data-kind="simple" data-action="decrease" data-product="fishFood">-</button>
+                    </div>
+                    <button class="primary-button add-button" type="button" data-product="fishFood">
+                      أضف إلى السلة
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img class="product-photo" src="WhatsApp Image 2026-03-28 at 12.35.58 PM.jpeg" alt="أكل السلحفاة" />
+                <div class="product-info">
+                  <div class="product-head">
+                    <div>
+                      <h3>أكل السلحفاة</h3>
+                      <p class="subtitle">Turtle Food</p>
+                    </div>
+                    <div class="price-box">
+                      <strong>0.5 ر.ع</strong>
+                    </div>
+                  </div>
+
+                  <p class="product-text">غذاء مناسب لسلحفاة الأذن الحمراء بسعر نصف ريال عماني.</p>
+
+                  <div class="action-row">
+                    <div class="qty-control">
+                      <button class="qty-button" type="button" data-kind="simple" data-action="increase" data-product="turtleFood">+</button>
+                      <span id="qty-turtleFood">1</span>
+                      <button class="qty-button" type="button" data-kind="simple" data-action="decrease" data-product="turtleFood">-</button>
+                    </div>
+                    <button class="primary-button add-button" type="button" data-product="turtleFood">
+                      أضف إلى السلة
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="product-card tank-card">
+                <img class="product-photo" src="WhatsApp Image 2026-03-28 at 12.06.57 AM.jpeg" alt="خيارات منزل السمكة" />
+                <div class="product-info">
+                  <div class="product-head">
+                    <div>
+                      <h3>منزل السمكة</h3>
+                      <p class="subtitle">اختر الحجم ثم إضافات منزل السمكة</p>
+                    </div>
+                    <button class="toggle-button" type="button" id="tankToggleButton">
+                      فتح الخيارات
+                    </button>
+                  </div>
+
+                  <div class="tank-config hidden" id="tankConfig">
+                    <div class="config-block">
+                      <span class="config-title">أحجام منزل السمكة</span>
+                      <div class="size-options">
+                        <label class="size-option">
+                          <input type="radio" name="tankSize" value="small" checked />
+                          <span>منزل سمكة صغير - 4 ر.ع</span>
+                        </label>
+                        <label class="size-option">
+                          <input type="radio" name="tankSize" value="medium" />
+                          <span>منزل سمكة متوسط - 6 ر.ع</span>
+                        </label>
+                        <label class="size-option">
+                          <input type="radio" name="tankSize" value="large" />
+                          <span>منزل سمكة كبير - 8 ر.ع</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="config-block">
+                      <div class="addon-head">
+                        <span class="config-title">كمية منزل السمكة</span>
+                        <div class="qty-control">
+                          <button class="qty-button" type="button" data-kind="tank" data-action="increase">+</button>
+                          <span id="qty-tank">1</span>
+                          <button class="qty-button" type="button" data-kind="tank" data-action="decrease">-</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="config-block">
+                      <span class="config-title">إضافات منزل السمكة</span>
+                      <div class="addon-list">
+                        <div class="addon-row">
+                          <div><strong>سبونج بوب</strong><span>1 ر.ع</span></div>
+                          <div class="qty-control small">
+                            <button class="qty-button" type="button" data-kind="addon" data-action="increase" data-addon="spongebob">+</button>
+                            <span id="addon-spongebob">0</span>
+                            <button class="qty-button" type="button" data-kind="addon" data-action="decrease" data-addon="spongebob">-</button>
+                          </div>
+                        </div>
+
+                        <div class="addon-row">
+                          <div><strong>حورية بحر</strong><span>1 ر.ع</span></div>
+                          <div class="qty-control small">
+                            <button class="qty-button" type="button" data-kind="addon" data-action="increase" data-addon="mermaid">+</button>
+                            <span id="addon-mermaid">0</span>
+                            <button class="qty-button" type="button" data-kind="addon" data-action="decrease" data-addon="mermaid">-</button>
+                          </div>
+                        </div>
+
+                        <div class="addon-row">
+                          <div><strong>سلطعون</strong><span>1 ر.ع</span></div>
+                          <div class="qty-control small">
+                            <button class="qty-button" type="button" data-kind="addon" data-action="increase" data-addon="crab">+</button>
+                            <span id="addon-crab">0</span>
+                            <button class="qty-button" type="button" data-kind="addon" data-action="decrease" data-addon="crab">-</button>
+                          </div>
+                        </div>
+
+                        <div class="addon-row">
+                          <div><strong>بيت سبونج بوب</strong><span>1 ر.ع</span></div>
+                          <div class="qty-control small">
+                            <button class="qty-button" type="button" data-kind="addon" data-action="increase" data-addon="house">+</button>
+                            <span id="addon-house">0</span>
+                            <button class="qty-button" type="button" data-kind="addon" data-action="decrease" data-addon="house">-</button>
+                          </div>
+                        </div>
+
+                        <div class="addon-row">
+                          <div><strong>حصى</strong><span>1 ر.ع</span></div>
+                          <div class="qty-control small">
+                            <button class="qty-button" type="button" data-kind="addon" data-action="increase" data-addon="gravel">+</button>
+                            <span id="addon-gravel">0</span>
+                            <button class="qty-button" type="button" data-kind="addon" data-action="decrease" data-addon="gravel">-</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="tank-summary" id="tankSummary">المجموع الحالي: 4 ر.ع</div>
+                    <button class="primary-button wide-button" id="addTankButton" type="button">
+                      أضف منزل السمكة والإضافات إلى السلة
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view="care">
+          <section class="section-block first-section">
+            <div class="section-heading">
+              <h2>العناية</h2>
+              <p>قسم مبسط وواضح للعناية بالأسماك والسلاحف، مناسب للعرض على الهاتف والتابلت.</p>
+            </div>
+
+            <div class="care-grid">
+              <article class="feature-card care-card">
+                <h3>عناية الأسماك</h3>
+                <div class="care-block">
+                  <strong>المعلومات الأساسية</strong>
+                  <ul class="care-list">
+                    <li>نوعها: السمكة المقاتلة السيامية.</li>
+                    <li>العمر: بين 4 أشهر و8 أشهر.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>ماذا تأكل الأسماك؟</strong>
+                  <ul class="care-list">
+                    <li>جسيمات مخصصة لسمكة المقاتلة.</li>
+                    <li>ديدان الدم.</li>
+                    <li>أرتيميا.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>يمنع إطعامها</strong>
+                  <ul class="care-list">
+                    <li>الخبز، الأرز، المعكرونة.</li>
+                    <li>طعام مالح، متبل، مقلي.</li>
+                    <li>طعام السمك القديم الرخيص.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>طريقة العناية</strong>
+                  <ul class="care-list">
+                    <li>الحوض: لا يقل عن 5 لتر إلى 10 لتر.</li>
+                    <li>الماء: نظيف ومزال منه الكلور.</li>
+                    <li>الحرارة: من 24 إلى 28 درجة.</li>
+                    <li>تغيير 25% إلى 30% من الماء أسبوعيًا.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>علامات المرض</strong>
+                  <ul class="care-list">
+                    <li>خمول وقلة الحركة.</li>
+                    <li>فقدان الشهية.</li>
+                    <li>تمزق الزعانف.</li>
+                    <li>بقع بيضاء.</li>
+                    <li>انتفاخ البطن.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="feature-card care-card">
+                <h3>عناية السلاحف</h3>
+                <div class="care-block">
+                  <strong>المعلومات الأساسية</strong>
+                  <ul class="care-list">
+                    <li>نوعها: سلحفاة ذات الأذن الحمراء.</li>
+                    <li>العمر: بين 6 أشهر إلى 12 شهر.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>ماذا تأكل السلاحف؟</strong>
+                  <ul class="care-list">
+                    <li>طعام جاهز ويأتي مع السلحفاة.</li>
+                    <li>خضار مفرومة وناعمة.</li>
+                    <li>روبيان صغير وديدان.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>يمنع إطعامها</strong>
+                  <ul class="care-list">
+                    <li>خبز.</li>
+                    <li>أرز.</li>
+                    <li>ملح أو سكر.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>طريقة العناية</strong>
+                  <ul class="care-list">
+                    <li>السكن: يجب أن يكون حوض وليس أرضية جافة.</li>
+                    <li>عمق الماء: يجب أن يكون أكبر بقليل من طولها.</li>
+                    <li>ضع صخرة أو منصة تتشمس عليها السلحفاة.</li>
+                    <li>يجب أن يكون الماء نظيفًا ويفضل تركه ساعتين قبل الاستخدام لتخفيف الكلور.</li>
+                    <li>استخدام أشعة فوق البنفسجية لتقوية الصدفة.</li>
+                  </ul>
+                </div>
+
+                <div class="care-block">
+                  <strong>علامات المرض</strong>
+                  <ul class="care-list">
+                    <li>عدم الأكل.</li>
+                    <li>عيون مغلقة أو منتفخة.</li>
+                    <li>قوقعة لينة.</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view="cart">
+          <section class="section-block first-section">
+            <div class="section-heading">
+              <h2>السلة</h2>
+              <p>
+                عند الضغط على زر الدفع أو على الرقم سيتم فتح واتساب للرقم
+                <a id="whatsappNumberLink" class="text-link" href="#">99447115</a>
+                مع كتابة تفاصيل الطلب والمجموع تلقائيًا.
+              </p>
+            </div>
+
+            <article class="feature-card cart-card">
+              <div id="cartItems" class="cart-items">
+                <p class="empty-state">السلة فارغة حاليًا.</p>
+              </div>
+
+              <div class="cart-summary">
+                <div>
+                  <span>إجمالي الطلب</span>
+                  <strong id="cartTotal">0 ر.ع</strong>
+                </div>
+                <button class="primary-button wide-button" id="checkoutButton" type="button">
+                  الدفع عبر واتساب
+                </button>
+              </div>
+            </article>
+
+            <article class="feature-card contact-card">
+              <h3>تواصل سريع</h3>
+              <div class="contact-stack">
+                <a class="secondary-button wide-button" href="https://www.instagram.com/Maris.Oman/" target="_blank" rel="noreferrer">
+                  فتح حساب الإنستغرام
+                </a>
+                <a class="ghost-button wide-button" id="whatsappDirectLink" href="#">
+                  مراسلة واتساب 99447115
+                </a>
+              </div>
+            </article>
+          </section>
+        </section>
+      </main>
+
+      <nav class="tab-bar" aria-label="التنقل السفلي">
+        <button class="tab-button active" type="button" data-view-link="home">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 11.5 12 4l9 7.5" />
+              <path d="M6 10.5V20h12v-9.5" />
+            </svg>
+          </span>
+          <span>الرئيسية</span>
+        </button>
+        <button class="tab-button" type="button" data-view-link="shop">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 7h14l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L6 5H3" />
+              <circle cx="10" cy="19" r="1.5" />
+              <circle cx="17" cy="19" r="1.5" />
+            </svg>
+          </span>
+          <span>المتجر</span>
+        </button>
+        <button class="tab-button" type="button" data-view-link="cart">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 7h10v12H7z" />
+              <path d="M9.5 7V5.8A2.5 2.5 0 0 1 12 3.3a2.5 2.5 0 0 1 2.5 2.5V7" />
+            </svg>
+          </span>
+          <span>السلة</span>
+        </button>
+        <button class="tab-button" type="button" data-view-link="care">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21c4.6-3.6 7-7.1 7-10.5A4.5 4.5 0 0 0 12 7a4.5 4.5 0 0 0-7 3.5C5 13.9 7.4 17.4 12 21Z" />
+              <path d="M12 9v5" />
+              <path d="M9.5 11.5H14.5" />
+            </svg>
+          </span>
+          <span>العناية</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
